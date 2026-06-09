@@ -1,0 +1,309 @@
+/* Green premium theme — enhanced with gradient background, subtle pattern, coding illustration and improved avatar */
+:root{
+  --primary: #22c55e; /* vibrant green */
+  --primary-2: #16a34a;
+  --accent: #86efac;
+  --bg: #eef7ef; /* soft background */
+  --surface: #ffffff;
+  --soft-surface: #dcfce7;
+  --text: #14532d;
+  --muted: #4b5563;
+  --glass: rgba(255,255,255,0.6);
+  --glass-2: rgba(34,197,94,0.06);
+  --shadow-1: 0 8px 24px rgba(20,83,45,0.08);
+  --shadow-2: 0 24px 60px rgba(20,83,45,0.10);
+  --shadow-subtle: 0 6px 20px rgba(20,83,45,0.06);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --container: 1100px;
+  --transition: 320ms cubic-bezier(.2,.9,.2,1);
+  --table-bg: #fff9d6; /* light yellow for tables */
+  --table-border: #f1e7b0;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  /* Gradient background */
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(34,197,94,0.06), transparent 18%),
+              radial-gradient(900px 500px at 90% 80%, rgba(134,239,172,0.04), transparent 25%),
+              linear-gradient(135deg,#f0fdf4 0%, #dcfce7 40%, #bbf7d0 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+  font-size:16px;
+  position:relative;overflow-x:hidden;
+}
+
+/* Subtle diagonal dot pattern over background */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.55;
+  background-image: radial-gradient(rgba(20,83,45,0.02) 1px, transparent 1px);
+  background-size:22px 22px;
+  mix-blend-mode:multiply;
+}
+
+/* Header / navigation - glassy */
+.site-header{
+  position:sticky;top:0;z-index:40;padding:10px 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(255,255,255,0.9));
+  backdrop-filter: blur(6px) saturate(120%);
+  border-bottom: 1px solid rgba(20,83,45,0.04);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:var(--container);margin:0 auto;padding:12px 20px}
+.logo{font-weight:700;color:var(--text);font-size:1.05rem}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;gap:14px}
+.nav-list a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:12px;transition:all var(--transition)}
+.nav-list a:hover,.nav-list a:focus{color:var(--primary-2);background:linear-gradient(90deg, rgba(34,197,94,0.06), rgba(134,239,172,0.03));transform:translateY(-2px)}
+
+/* HERO - modern with coding illustration */
+.hero{position:relative;max-width:920px;margin:36px auto;padding:36px 20px 48px;text-align:center;z-index:2}
+/* coding-themed SVG illustration placed top-right */
+.hero::after{
+  /* CSS-only coding illustration: rounded code card with subtle code lines */
+  content:"";position:absolute;right:6%;top:-30px;width:160px;height:120px;border-radius:12px;pointer-events:none;
+  background: linear-gradient(180deg,#ffffff,#f7fff3);border:1px solid #dcfce7;
+  box-shadow:0 10px 30px rgba(20,83,45,0.08);padding:12px;box-sizing:border-box;opacity:0.98;transition:transform 8s ease-in-out;
+  /* code-lines using layered gradients */
+  background-image:
+    linear-gradient(90deg, rgba(20,83,45,0.02), rgba(20,83,45,0.02)),
+    repeating-linear-gradient(transparent 0 6px, rgba(20,83,45,0.04) 6px 7px);
+  background-size:14px 14px,120px 14px;
+  background-position:12px 18px,12px 36px;
+}
+.hero::after{animation:floatIllustration 7s ease-in-out infinite}
+
+/* Avatar improvements: white border, stronger shadow and hover */
+.avatar{width:136px;height:136px;border-radius:50%;object-fit:cover;border:6px solid #ffffff;display:block;margin:0 auto 18px;box-shadow:0 18px 50px rgba(20,83,45,0.12);background:linear-gradient(180deg,var(--surface), var(--soft-surface));transition:transform var(--transition), box-shadow var(--transition)}
+.avatar:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 36px 80px rgba(20,83,45,0.16)}
+
+.hero h1{font-size:clamp(1.4rem, 5vw, 2.2rem);margin:6px 0 6px;font-weight:800;color:var(--text);letter-spacing:-0.4px}
+.tagline{color:var(--primary-2);font-weight:700;margin:6px 0;font-size:1rem}
+.tagline{position:relative;display:inline-block}
+.tagline::after{
+  content:"PERSONAL INTRODUCTION";
+  display:block;
+  color:#9ca3af; /* light grey */
+  background:rgba(15,23,36,0.03);
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:0.92rem;
+  font-weight:700;
+  margin:10px auto 0;
+  width:fit-content;
+  box-shadow:0 6px 20px rgba(20,83,45,0.04);
+  opacity:0.95;
+  transform:translateY(6px);
+  transition:transform 360ms cubic-bezier(.2,.9,.2,1), box-shadow 360ms ease, opacity 360ms ease;
+}
+.tagline:hover::after{transform:translateY(0) scale(1.02);box-shadow:0 18px 40px rgba(20,83,45,0.08);opacity:1}
+.bio{color:var(--muted);max-width:760px;margin:12px auto;font-size:1rem}
+.cta{display:flex;gap:12px;justify-content:center;margin-top:18px}
+
+/* Buttons - polished */
+.btn{background:linear-gradient(90deg,var(--primary),var(--primary-2));color:white;padding:10px 16px;border-radius:14px;text-decoration:none;font-weight:700;display:inline-block;box-shadow:0 12px 36px rgba(34,197,94,0.12);transition:transform var(--transition), box-shadow var(--transition)}
+.btn:hover{transform:translateY(-6px);box-shadow:0 30px 70px rgba(34,197,94,0.18)}
+
+.btn-outline{background:transparent;border:1px solid rgba(20,83,45,0.08);color:var(--primary-2);padding:10px 16px;border-radius:14px}
+.btn-outline:hover{background:linear-gradient(90deg, rgba(34,197,94,0.06), rgba(134,239,172,0.04));transform:translateY(-3px)}
+
+/* Projects cards with subtle hover */
+.projects{max-width:var(--container);margin:40px auto;padding:0 20px}
+.projects h2{font-size:1.2rem;margin:0 0 10px;color:var(--text)}
+.grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+.card{background:linear-gradient(180deg,var(--surface), var(--soft-surface));padding:18px;border-radius:18px;box-shadow:var(--shadow-2);border:1px solid rgba(20,83,45,0.04);transition:transform 360ms cubic-bezier(.2,.9,.2,1), box-shadow 360ms}
+.card h3{margin-top:0;font-size:1.05rem;color:var(--text)}
+.card p{color:var(--muted);margin:8px 0}
+.card a{color:var(--primary-2);text-decoration:none;font-weight:700}
+.card:hover{transform:translateY(-8px);box-shadow:0 40px 80px rgba(20,83,45,0.12);border-color:rgba(34,197,94,0.14)}
+
+/* Achievements/skills panels remain table-like with improved contrast */
+.about, .contact{max-width:820px;margin:40px auto;padding:0 20px}
+.achievements{list-style:none;margin:12px 0;padding:12px;border-radius:16px;background:var(--table-bg);border:1px solid var(--table-border);box-shadow:0 6px 18px rgba(20,83,45,0.04);display:grid;gap:8px}
+.achievements li{padding:10px 12px;border-radius:10px;background:transparent;color:var(--text);font-weight:600}
+.achievements li + li{border-top:1px dashed rgba(20,83,45,0.06)}
+.skills-list{list-style:none;margin:12px 0;padding:10px;border-radius:16px;background:var(--table-bg);border:1px solid var(--table-border);box-shadow:0 6px 18px rgba(20,83,45,0.04);display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
+.skills-list li{padding:8px 10px;border-radius:10px;background:transparent;color:var(--text);font-weight:700}
+
+/* Responsive */
+@media (min-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}.hero{margin:56px auto;padding:40px}}
+@media (max-width:640px){.nav-list{display:none}.avatar{width:110px;height:110px}.hero{padding:20px;margin:20px auto}.skills-list{grid-template-columns:1fr}.achievements{grid-template-columns:1fr}}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+a:focus, button:focus{outline:3px solid rgba(34,197,94,0.12);outline-offset:4px}
+img{max-width:100%;height:auto;display:block}
+
+/* Polished link hover */
+a{transition:color var(--transition)}
+a:hover{color:var(--primary-2)}
+
+/* Background redesign overrides - premium light green hero */
+/* Only background-related rules below — leave layout and content selectors unchanged */
+
+/* Page gradient + subtle mesh */
+body{
+  /* soft mesh gradient base */
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(34,197,94,0.06), transparent 18%),
+              radial-gradient(900px 500px at 90% 80%, rgba(134,239,172,0.04), transparent 25%),
+              linear-gradient(135deg,#f0fdf4 0%, #dcfce7 40%, #bbf7d0 100%);
+  background-attachment:fixed;
+  position:relative;overflow-x:hidden;
+}
+
+/* Very subtle dot/grid overlay for texture */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.55;
+  background-image: radial-gradient(rgba(20,83,45,0.02) 1px, transparent 1px);
+  background-size:22px 22px;
+  mix-blend-mode:multiply;
+}
+
+/* Large radial gradient behind profile image (hero layer) */
+.hero{position:relative;z-index:2}
+.hero::before{
+  content:"";position:absolute;z-index:0;pointer-events:none;
+  /* big soft radial behind avatar */
+  width:640px;height:640px;border-radius:50%;
+  left:50%;top:-120px;transform:translateX(-48%);
+  background: radial-gradient(circle at 35% 28%, rgba(134,239,172,0.55) 0%, rgba(34,197,94,0.20) 26%, rgba(34,197,94,0.06) 46%, transparent 60%);
+  filter: blur(48px) saturate(110%);
+  opacity:0.95;transition:opacity 420ms ease;
+  will-change:transform,opacity;
+}
+
+/* Multiple blurred floating blobs using single pseudo-element with box-shadows */
+.hero::after{
+  content:"";position:absolute;z-index:0;pointer-events:none;left:50%;top:40px;transform:translateX(-50%);
+  width:28px;height:28px;border-radius:50%;background:rgba(34,197,94,0.95);
+  filter:blur(40px);
+  box-shadow:
+    -260px -120px 120px rgba(134,239,172,0.35),
+    220px -80px 100px rgba(34,197,94,0.28),
+    -120px 180px 140px rgba(34,197,94,0.20),
+    160px 220px 160px rgba(134,239,172,0.12);
+  opacity:0.95;transition:transform 8000ms linear;
+  animation:floatBlobs 9s ease-in-out infinite;
+  will-change:transform,opacity;
+}
+
+@keyframes floatBlobs{
+  0%{transform:translateX(-50%) translateY(0) rotate(0deg)}
+  50%{transform:translateX(-50%) translateY(-14px) rotate(2deg)}
+  100%{transform:translateX(-50%) translateY(0) rotate(0deg)}
+}
+
+/* Corner decorative soft shapes (non-intrusive) */
+.site-header::after{
+  content:"";position:fixed;right:-120px;top:-80px;width:360px;height:360px;border-radius:30%;pointer-events:none;z-index:0;
+  background: radial-gradient(circle at 30% 30%, rgba(34,197,94,0.08), transparent 40%);
+  filter: blur(60px);
+}
+
+.site-footer::before{
+  content:"";position:fixed;left:-140px;bottom:-100px;width:300px;height:300px;border-radius:24%;pointer-events:none;z-index:0;
+  background: radial-gradient(circle at 70% 70%, rgba(134,239,172,0.06), transparent 40%);
+  filter: blur(44px);
+}
+
+/* Small focus: reduce intensity on small screens to avoid clutter */
+@media (max-width:640px){
+  body::before{opacity:0.28}
+  .hero::before{opacity:0.9;filter:blur(36px);left:50%;top:-60px;width:420px;height:420px}
+  .hero::after{box-shadow: -140px -60px 80px rgba(134,239,172,0.28), 120px -40px 60px rgba(34,197,94,0.22);filter:blur(30px)}
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .hero::after,.hero::before{animation:none;transition:none}
+  body::before{opacity:0.35}
+}
+
+/* Ensure hero content stays above background layers */
+.hero > *{position:relative;z-index:3}
+
+/* Greeting: decorative 'Hello' on the left of the hero (CSS-only) */
+.hero::before{
+  /* keep existing radial background (already defined earlier) */
+  content: "Hello";
+  display:block;position:absolute;left:4%;top:50%;transform:translateY(-50%);
+  z-index:1;pointer-events:none;white-space:nowrap;
+  font-weight:800;color:rgba(20,83,45,0.12);
+  font-size:clamp(1.6rem,4.6vw,3rem);letter-spacing:1px;
+  text-transform:uppercase;padding:6px 12px;border-radius:10px;
+  backdrop-filter:blur(6px) saturate(120%);
+  box-shadow:0 12px 30px rgba(20,83,45,0.06);
+  transition:transform 420ms var(--transition), color 420ms ease, opacity 420ms ease;
+}
+.hero:hover::before{transform:translateY(-52%) scale(1.02);color:rgba(20,83,45,0.18)}
+@media (max-width:640px){
+  .hero::before{left:6%;font-size:1.4rem;opacity:0.9}
+}
+@media (prefers-reduced-motion: reduce){.hero::before{transition:none;}}
+
+/* Hide previous fixed top-left greeting and place greeting below the H1 */
+body::after{display:none !important}
+
+.hero h1{position:relative}
+.hero h1::after{
+  content: "Hello I'm Alfred";
+  display:inline-block;
+  margin-top:10px;
+  color:var(--primary-2);
+  background: rgba(255,255,255,0.95);
+  padding:6px 12px;
+  border-radius:999px;
+  box-shadow:0 10px 30px rgba(20,83,45,0.07);
+  font-weight:800;
+  font-size:0.95rem;
+  letter-spacing:0.2px;
+  transform:translateY(0);
+  transition:transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+.hero h1:hover::after{transform:translateY(-4px);box-shadow:0 26px 60px rgba(20,83,45,0.10)}
+@media (max-width:640px){
+  .hero h1::after{display:block;margin:10px auto 0}
+}
+
+/* Move greeting above the avatar */
+.hero h1::after{display:none !important}
+
+.avatar{position:relative}
+.avatar::before{
+  content: "👋 Hello, World! I'm Alfred";
+  position:absolute;
+  left:50%;
+  top:0;
+  transform:translate(-50%,-120%);
+  z-index:6;pointer-events:none;
+  padding:8px 16px;border-radius:999px;font-weight:800;font-size:1rem;letter-spacing:0.2px;
+  /* Gradient text */
+  background: linear-gradient(90deg,#22c55e,#86efac);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+  /* White pill background via large spread box-shadow */
+  box-shadow:0 14px 36px rgba(20,83,45,0.10), 0 0 0 9999px rgba(255,255,255,0.94);
+  transition:transform 360ms cubic-bezier(.2,.9,.2,1), box-shadow 360ms ease, opacity 360ms ease;
+  opacity:0; /* start hidden for fade-in */
+  animation:fadeInUp .9s ease forwards;
+}
+
+@keyframes fadeInUp{
+  from{opacity:0;transform:translate(-50%,-140%)}
+  to{opacity:1;transform:translate(-50%,-120%)}
+}
+
+.avatar:hover::before{transform:translate(-50%,-150%) scale(1.02);box-shadow:0 32px 80px rgba(20,83,45,0.14), 0 0 0 9999px rgba(255,255,255,0.94)}
+@media (max-width:640px){
+  .avatar::before{font-size:0.88rem;padding:6px 12px;transform:translate(-50%,-110%)}
+}
+@media (prefers-reduced-motion: reduce){
+  .avatar::before{animation:none;transition:none}
+}
+
+/* End of background overrides */
